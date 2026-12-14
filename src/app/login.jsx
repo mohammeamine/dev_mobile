@@ -61,7 +61,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     padding: 25,
-    backgroundColor: "#F3F6FA",
+    backgroundColor: "#F8FAFC",
   },
   titre: {
     fontSize: 28,

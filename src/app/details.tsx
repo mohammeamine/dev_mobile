@@ -2,9 +2,10 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
 import { articles, calculerTTC } from "../data/articles";
-import { useEffect } from "react";
+import { usePanier } from "../store/panierStore";
 
 export default function Details() {
+  const ajouter = usePanier((state) => state.ajouter);
   // 1. Récupérer le code de l'article
   const { code } = useLocalSearchParams();
 
@@ -45,6 +46,17 @@ export default function Details() {
       </View>
 
       <Text style={styles.total}>Total TTC : {total.toFixed(2)} MAD</Text>
+
+      <Button
+        title="Ajouter au panier"
+        onPress={() =>
+          ajouter({
+            id: article.code,
+            nom: article.nom,
+            prix: calculerTTC(article),
+          })
+        }
+      />
 
       <Button title="Retour au catalogue" onPress={() => router.back()} />
     </View>

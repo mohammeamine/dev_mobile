@@ -1,6 +1,10 @@
+// Sets up app navigation, login state, and shared Redux data.
 import { Stack } from "expo-router";
+import { Provider } from "react-redux";
 import { AuthProvider, useAuth } from "../context/AuthContext";
+import { store } from "../redux/store";
 
+// Chooses which screens are available based on the login state.
 function RootNavigator() {
   const { user } = useAuth();
   const estConnecte = user !== null;
@@ -20,10 +24,13 @@ function RootNavigator() {
   );
 }
 
+// Makes Redux and login data available to all app screens.
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <RootNavigator />
-    </AuthProvider>
+    <Provider store={store}>
+      <AuthProvider>
+        <RootNavigator />
+      </AuthProvider>
+    </Provider>
   );
 }

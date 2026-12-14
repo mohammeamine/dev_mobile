@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import { verifierLogin } from "../data/users";
+import { usePanier } from "../store/panierStore";
 
 /** @typedef {{id: number, nom: string, login: string, role: string}|null} AuthUser */
 
@@ -33,6 +34,7 @@ export function AuthProvider({ children }) {
   }
 
   function logout() {
+    usePanier.getState().vider();
     setUser(null);
   }
 
